@@ -3,6 +3,18 @@ media:
   output: /images
 
 content:
+  - name: home
+    label: 主页介绍
+    type: file
+    path: content/_index.md
+    fields:
+      - name: body
+        label: 首页介绍
+        type: rich-text
+        options:
+          preserve:
+            - hugo-shortcodes
+
   - name: notes
     label: 知识点
     type: collection
