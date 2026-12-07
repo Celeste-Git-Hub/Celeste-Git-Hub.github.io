@@ -1,0 +1,87 @@
+baseURL = "https://celeste-github.github.io/"
+defaultContentLanguage = "zh-cn"
+title = "nadph31 の算法笔记"
+theme = "even"
+hasCJKLanguage = true
+enableRobotsTXT = true
+enableEmoji = true
+paginate = 8
+copyright = ""
+preserveTaxonomyNames = true
+
+# 代码高亮（Chroma，服务端渲染）
+pygmentsUseClasses = true
+pygmentsCodeFences = true
+pygmentsCodeFencesGuessSyntax = true
+pygmentsOptions = "linenos=table"
+
+[params.author]
+  name = "nadph31"
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+# ---------- 导航 ----------
+[[menu.main]]
+  name = "主页"
+  weight = 10
+  identifier = "home"
+  url = "/"
+
+[[menu.main]]
+  name = "知识点"
+  weight = 20
+  identifier = "notes"
+  url = "/notes/"
+
+[[menu.main]]
+  name = "题解"
+  weight = 30
+  identifier = "solutions"
+  url = "/solutions/"
+
+[[menu.main]]
+  name = "标签"
+  weight = 40
+  identifier = "tags"
+  url = "/tags/"
+
+[[menu.main]]
+  name = "关于"
+  weight = 50
+  identifier = "about"
+  url = "/about/"
+
+[params]
+  version = "4.x"
+  since = "2026"
+  logoTitle = "nadph31 の算法笔记"
+  keywords = ["算法", "题解", "OI", "ACM"]
+  description = "知识点笔记与题解，慢慢写。"
+  archivePaginate = 50
+  showArchiveCount = true
+  dateFormatToUse = "2006-01-02"
+  moreMeta = true
+  highlightInClient = false
+
+  toc = true
+  autoCollapseToc = false
+  fancybox = true
+
+  # 数学公式（现在由 KaTeX 渲染，本地文件在 static/katex/）
+  mathjax = true
+  mathjaxEnableSingleDollar = true
+  mathjaxEnableAutoNumber = false
+
+  postMetaInFooter = true
+  linkToMarkDown = false
+  contentCopyright = ''
+
+  # 二次元皮肤：自定义 CSS / JS（放在 static/css、static/js 下）
+  customCSS = ["custom.css"]
+  customJS = ["sakura.js"]
+
+  [params.busuanzi]
+    enable = false

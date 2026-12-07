@@ -1,0 +1,163 @@
+/* ===========================================================
+   二次元皮肤：淡樱色底 + 圆角卡片 + 柔和阴影
+   只改观感，不动布局结构，主题升级也不会坏
+   =========================================================== */
+
+:root {
+  --sakura: #f7c8d8;
+  --sakura-deep: #e79bb5;
+  --ink: #3c3a4a;
+  --paper: #fffafc;
+  --shadow: 0 6px 24px rgba(231, 155, 181, 0.18);
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 8%, rgba(247, 200, 216, 0.45), transparent 45%),
+    radial-gradient(circle at 85% 0%, rgba(214, 231, 255, 0.5), transparent 40%),
+    linear-gradient(180deg, #fff7fa 0%, #fdfbff 40%, #f7fbff 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "LXGW WenKai", "霞鹜文楷", "Noto Serif SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 文章卡片 */
+.post,
+.post-body,
+.archive-list,
+#content {
+  border-radius: 14px;
+}
+
+.post + .post {
+  margin-top: 1.6rem;
+}
+
+.post {
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.3rem;
+  backdrop-filter: blur(4px);
+}
+
+/* 标题 */
+h1, h2, h3, h4 {
+  color: #7b4a5e;
+  letter-spacing: 0.02em;
+}
+
+h1 a, h2 a, h3 a {
+  color: inherit;
+}
+
+/* 链接 */
+a {
+  color: #b5618a;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--sakura-deep);
+}
+
+/* 顶部导航条 */
+header,
+#header,
+.menu {
+  background: rgba(255, 250, 252, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+.menu a {
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+}
+.menu a:hover {
+  background: rgba(247, 200, 216, 0.35);
+}
+
+/* 代码块 */
+pre,
+.highlight {
+  border-radius: 10px !important;
+  box-shadow: 0 3px 12px rgba(60, 58, 74, 0.08);
+}
+
+code {
+  border-radius: 4px;
+  background: rgba(247, 200, 216, 0.25);
+  padding: 0.1em 0.35em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* 引用块 */
+blockquote {
+  border-left: 4px solid var(--sakura);
+  background: rgba(247, 200, 216, 0.15);
+  border-radius: 0 10px 10px 0;
+  padding: 0.6rem 1rem;
+}
+
+/* 表格 */
+table {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(60, 58, 74, 0.06);
+}
+
+th {
+  background: rgba(247, 200, 216, 0.35);
+}
+
+/* 标签 */
+.tag,
+.tags a,
+a.tag {
+  border-radius: 999px;
+  background: rgba(247, 200, 216, 0.28);
+  padding: 0.1rem 0.6rem;
+  text-decoration: none;
+}
+
+/* 目录 */
+#toc {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.8rem 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* 页脚 */
+footer {
+  color: #9a8c95;
+}
+
+/* 樱花画布置于内容之后，不挡点击 */
+#sakura-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sakura-canvas { display: none; }
+}
+
+/* ---------- KaTeX 微调 ---------- */
+.katex {
+  font-size: 1.02em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3rem 0;
+}
+
+.katex-display > .katex {
+  white-space: normal;
+}
