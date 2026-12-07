@@ -76,6 +76,30 @@ git push -u origin main
 
 > 注意：主题是以 `themes/even` 目录直接放进来的（不是 submodule），推上去不会丢。如果你想用 submodule，改成 `git submodule add` 也可以，但 Actions 里要加 `submodules: recursive`（已经加了）。
 
+## 在线编辑：Pages CMS
+
+不想开终端的时候，用 [Pages CMS](https://app.pagescms.org) 在浏览器里写。配置就是仓库根目录的 `.pages.yml`。
+
+**第一次用**
+
+1. 打开 <https://app.pagescms.org>，用 GitHub 登录
+2. 安装 Pages CMS 的 GitHub App，只授权 `Celeste-Git-Hub/Celeste-Git-Hub.github.io` 这个仓库
+3. 回到首页，搜仓库名打开 → 左侧出现「知识点 / 题解 / 关于」，再下面有「重新部署」按钮
+
+**日常写文章**
+
+1. 选「知识点」或「题解」→ 右侧 `New entry`
+2. 填标题、日期、标签、分类；`启用公式` 默认开着，写 `$...$` / `$$...$$` 就能渲染
+3. **文件名那一格**会按标题自动填，建议改成英文短横线，比如 `segment-tree`（不改也能用，只是 URL 里会是中文）
+4. 正文直接在可视化编辑器里写，需要写 Hugo shortcode 就切到 `Source`
+5. 点 `Save` → 直接 commit 到 `main` → Actions 自动构建，1~2 分钟后线上就更新了
+
+**几个约定**
+
+- 分区首页 `content/notes/_index.md`、`content/solutions/_index.md` 已经在 `.pages.yml` 里用 `exclude` 隐藏了，正常看不到，也别去改
+- 图片拖进正文会上传到 `static/images/`，正文自动写成 `/images/xxx.png`
+- 「重新部署」= 手动触发 `.github/workflows/deploy.yml`（workflow 已支持 Pages CMS 传的 `payload` 参数），改完配置没提交东西也能手动重发一次
+
 ## 改皮肤
 
 - **颜色**：`static/css/custom.css` 顶部的 `--sakura`、`--sakura-deep`
@@ -122,11 +146,11 @@ Even 最后一次更新比较早，用新版 Hugo（0.171）会报错。已经�
 
 ## 本地已装好的工具
 
-- Hugo：E:\总工作区\闲聊\blog-tools\hugo_ext\hugo.exe（v0.171.1）
+- Hugo：E:\总工作区\笔记\blog-tools\hugo_ext\hugo.exe（v0.171.1）
 - 预览时：
 
 ``powershell
-cd E:\总工作区\闲聊\blog
+cd E:\总工作区\笔记\blog
 ..\blog-tools\hugo_ext\hugo.exe server
 ``
 
