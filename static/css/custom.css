@@ -300,6 +300,38 @@ html.slideout-open #mobile-menu.slideout-menu {
   }
 }
 
+/* ---------- 移动端顶部标题条：用 flex 固定布局，标题永远不会被顶出屏幕 ---------- */
+@media (max-width: 768px) {
+  #mobile-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.25rem;
+    overflow: hidden;
+  }
+
+  #mobile-navbar .mobile-navbar-icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    float: none;
+  }
+
+  #mobile-navbar .mobile-header-logo {
+    display: block;
+    margin: 0;
+    max-width: calc(100% - 84px);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+  }
+
+  #mobile-navbar .mobile-header-logo .logo {
+    font-size: 18px;
+  }
+}
+
 /* ---------- 列表页 / 标签页的页头 ---------- */
 .page-header {
   margin-bottom: 1.6rem;

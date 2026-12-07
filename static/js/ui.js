@@ -13,6 +13,17 @@
   var menu = document.getElementById('mobile-menu');
   var opened = false;
 
+  // 兜底：清掉旧版本可能残留在页面上的位移，避免标题被顶出屏幕
+  var stalePanel = document.getElementById('mobile-panel');
+  if (stalePanel) {
+    stalePanel.style.transform = '';
+    stalePanel.style.transition = '';
+  }
+  var staleNavbar = document.getElementById('mobile-navbar');
+  if (staleNavbar) {
+    staleNavbar.classList.remove('fixed-open');
+  }
+
   function setMenu(state) {
     opened = state;
     document.documentElement.classList.toggle('slideout-open', state);
