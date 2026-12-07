@@ -249,9 +249,11 @@ div.highlight .copy-code:focus {
 /* ---------- 移动端抽屉菜单（覆盖在内容上，不移动页面，避免关掉后留偏移） ---------- */
 .menu-backdrop {
   position: fixed;
-  inset: 0;
+  inset: 50px 0 0 0;
   z-index: 200;
-  background: rgba(60, 58, 74, 0.28);
+  background: rgba(60, 58, 74, 0.45);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -265,14 +267,14 @@ html.slideout-open .menu-backdrop {
 #mobile-menu.slideout-menu {
   display: block;
   position: fixed;
-  top: 0;
+  top: 50px;
   left: 0;
   bottom: 0;
   width: 210px;
-  padding-top: 16px;
   z-index: 201;
   overflow-y: auto;
   background: #fffafc;
+  border-radius: 0 14px 14px 0;
   box-shadow: 6px 0 24px rgba(231, 155, 181, 0.3);
   transform: translateX(-100%);
   visibility: hidden;
@@ -286,7 +288,7 @@ html.slideout-open #mobile-menu.slideout-menu {
 
 #mobile-menu .mobile-menu-list {
   margin-top: 0;
-  padding-top: 32px;
+  padding-top: 10px;
 }
 
 #mobile-menu .mobile-menu-list .mobile-menu-item {
