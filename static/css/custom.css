@@ -246,53 +246,56 @@ div.highlight .copy-code:focus {
   }
 }
 
-/* ---------- 移动端抽屉菜单（覆盖在内容上，不移动页面，避免关掉后留偏移） ---------- */
-.menu-backdrop {
-  position: fixed;
-  inset: 50px 0 0 0;
-  z-index: 200;
-  background: rgba(60, 58, 74, 0.45);
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-html.slideout-open .menu-backdrop {
-  opacity: 1;
-  visibility: visible;
-}
-
+/* ---------- 移动端菜单：整屏从上方推下来，最简单也最不容易出错 ---------- */
 #mobile-menu.slideout-menu {
   display: block;
   position: fixed;
-  top: 50px;
-  left: 0;
-  bottom: 0;
-  width: 210px;
-  z-index: 201;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 300;
   overflow-y: auto;
   background: #fffafc;
-  border-radius: 0 14px 14px 0;
-  box-shadow: 6px 0 24px rgba(231, 155, 181, 0.3);
-  transform: translateX(-100%);
+  transform: translateY(-100%);
   visibility: hidden;
   transition: transform 0.28s ease, visibility 0.28s ease;
 }
 
 html.slideout-open #mobile-menu.slideout-menu {
-  transform: translateX(0);
+  transform: translateY(0);
   visibility: visible;
 }
 
 #mobile-menu .mobile-menu-list {
   margin-top: 0;
-  padding-top: 10px;
+  padding-top: 64px;
+  border-top: none;
 }
 
 #mobile-menu .mobile-menu-list .mobile-menu-item {
-  padding: 0.75rem 1.4rem;
+  padding: 0.95rem 1.6rem;
+  font-size: 1.05rem;
+}
+
+#mobile-menu .mobile-menu-list a {
+  display: block;
+  border-bottom: 1px solid rgba(231, 155, 181, 0.25);
+}
+
+#mobile-menu .mobile-menu-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 26px;
+  line-height: 36px;
+  color: #b5618a;
+  background: rgba(247, 200, 216, 0.3);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 @media (min-width: 769px) {

@@ -34,11 +34,14 @@
   }
 
   if (icon && menu) {
-    // 半透明遮罩：点它收起菜单
-    var backdrop = document.createElement('div');
-    backdrop.className = 'menu-backdrop';
-    document.body.appendChild(backdrop);
-    backdrop.addEventListener('click', function () { setMenu(false); });
+    // 全屏菜单，右上角放一个关闭按钮
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'mobile-menu-close';
+    closeBtn.setAttribute('aria-label', '关闭菜单');
+    closeBtn.innerHTML = '&times;';
+    closeBtn.addEventListener('click', function () { setMenu(false); });
+    menu.appendChild(closeBtn);
 
     icon.addEventListener('click', function (e) {
       e.preventDefault();
