@@ -1,4 +1,4 @@
-baseURL = "https://celeste-github.github.io/"
+baseURL = "https://celeste-git-hub.github.io/"
 defaultContentLanguage = "zh-cn"
 title = "nadph31 の算法笔记"
 theme = "even"
