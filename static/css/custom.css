@@ -246,23 +246,57 @@ div.highlight .copy-code:focus {
   }
 }
 
-/* ---------- 移动端抽屉菜单 ---------- */
-@media (max-width: 768px) {
-  .slideout-open .slideout-menu {
-    display: block;
-    width: 180px;
-    z-index: 2;
-    background: #fffafc;
-    box-shadow: 6px 0 24px rgba(231, 155, 181, 0.28);
-  }
+/* ---------- 移动端抽屉菜单（覆盖在内容上，不移动页面，避免关掉后留偏移） ---------- */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(60, 58, 74, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
 
-  .mobile-menu-list {
-    margin-top: 0;
-    padding-top: 56px;
-  }
+html.slideout-open .menu-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
 
-  .mobile-menu-list .mobile-menu-item {
-    padding: 0.8rem 1.2rem;
+#mobile-menu.slideout-menu {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 210px;
+  padding-top: 16px;
+  z-index: 201;
+  overflow-y: auto;
+  background: #fffafc;
+  box-shadow: 6px 0 24px rgba(231, 155, 181, 0.3);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.28s ease, visibility 0.28s ease;
+}
+
+html.slideout-open #mobile-menu.slideout-menu {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+#mobile-menu .mobile-menu-list {
+  margin-top: 0;
+  padding-top: 32px;
+}
+
+#mobile-menu .mobile-menu-list .mobile-menu-item {
+  padding: 0.75rem 1.4rem;
+}
+
+@media (min-width: 769px) {
+  #mobile-menu.slideout-menu,
+  html.slideout-open #mobile-menu.slideout-menu {
+    display: none;
   }
 }
 

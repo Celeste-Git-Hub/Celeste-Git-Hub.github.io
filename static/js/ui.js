@@ -9,40 +9,25 @@
   'use strict';
 
   /* ---------- 1. 移动端抽屉菜单 ---------- */
-  var navbar = document.getElementById('mobile-navbar');
   var icon = document.querySelector('.mobile-navbar-icon');
-  var panel = document.getElementById('mobile-panel');
   var menu = document.getElementById('mobile-menu');
-  var PADDING = 180;
   var opened = false;
 
   function setMenu(state) {
     opened = state;
-    var root = document.documentElement;
-    if (state) {
-      root.classList.add('slideout-open');
-    } else {
-      root.classList.remove('slideout-open');
-    }
-    if (navbar) {
-      navbar.classList.toggle('fixed-open', state);
-    }
-    if (panel) {
-      panel.style.transform = state
-        ? 'translate3d(' + PADDING + 'px, 0, 0)'
-        : 'translate3d(0, 0, 0)';
-    }
+    document.documentElement.classList.toggle('slideout-open', state);
     if (icon) {
       icon.classList.toggle('icon-click', state);
       icon.classList.toggle('icon-out', !state);
     }
   }
 
-  if (icon && panel && menu) {
-    // 自己给面板最少的定位，不套主题的 .slideout-panel（那会强制白底，盖掉樱花背景）
-    panel.style.position = 'relative';
-    panel.style.zIndex = '1';
-    panel.style.transition = 'transform 300ms ease';
+  if (icon && menu) {
+    // 半透明遮罩：点它收起菜单
+    var backdrop = document.createElement('div');
+    backdrop.className = 'menu-backdrop';
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', function () { setMenu(false); });
 
     icon.addEventListener('click', function (e) {
       e.preventDefault();
@@ -50,9 +35,9 @@
       setMenu(!opened);
     });
 
-    // 点内容区收起
-    panel.addEventListener('click', function () {
-      if (opened) setMenu(false);
+    // 菜单里点了链接就收起
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
     });
 
     // Esc 收起
@@ -60,12 +45,7 @@
       if (opened && (e.key === 'Escape' || e.key === 'Esc')) setMenu(false);
     });
 
-    // 菜单里点了链接就收起
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('a')) setMenu(false);
-    });
-
-    // 转屏幕时复位，避免横屏后还歪着
+    // 横屏时复位
     window.addEventListener('resize', function () {
       if (opened && window.innerWidth > 768) setMenu(false);
     });
