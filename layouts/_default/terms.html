@@ -1,0 +1,30 @@
+{{- define "title" }}{{ .Title }} · {{ site.Title }}{{ end -}}
+
+{{- define "content" -}}
+  {{ $name := .Data.Plural -}}
+  {{ $label := cond (eq $name "categories") "分类" "标签" -}}
+  {{ $terms := .Data.Terms.ByCount -}}
+  {{ $length := len $terms -}}
+
+  <header class="page-header">
+    <h1 class="page-title">{{ $label }}</h1>
+    <p class="page-desc">
+      {{ if eq $name "categories" -}}
+        {{ if eq $length 0 }}{{ T "zeroCategoryCounter" }}{{ else }}{{ T "categoryCounter" $length }}{{ end }}
+      {{- else -}}
+        {{ if eq $length 0 }}{{ T "zeroTagCounter" }}{{ else }}{{ T "tagCounter" $length }}{{ end }}
+      {{- end }}
+    </p>
+  </header>
+
+  <div class="terms">
+    <div class="terms-tags">
+      {{ range $key, $value := $terms -}}
+        <a class="terms-link" href="{{ $name | relLangURL }}/{{ $value.Term | urlize }}{{ if $.Site.Params.uglyURLs }}.html{{else}}/{{ end }}">
+          {{ $value.Term }}
+          <span class="terms-count">{{ len $value.Pages }}</span>
+        </a>
+      {{ end -}}
+    </div>
+  </div>
+{{- end }}
