@@ -81,7 +81,7 @@ pygmentsOptions = "linenos=table"
 
   # 二次元皮肤：自定义 CSS / JS（放在 static/css、static/js 下）
   customCSS = ["custom.css"]
-  customJS = ["sakura.js"]
+  customJS = ["sakura.js", "ui.js"]
 
   [params.busuanzi]
     enable = false
