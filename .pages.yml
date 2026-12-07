@@ -7,6 +7,11 @@ content:
     label: 知识点
     type: collection
     path: content/notes
+    # _index.md 是分区首页，别在 CMS 里改
+    exclude: [_index.md]
+    filename:
+      template: "{primary}.md"
+      field: create
     view:
       fields: [title, date, tags]
       default: { sort: date, order: desc }
@@ -45,6 +50,10 @@ content:
     label: 题解
     type: collection
     path: content/solutions
+    exclude: [_index.md]
+    filename:
+      template: "{primary}.md"
+      field: create
     view:
       fields: [title, date, tags]
       default: { sort: date, order: desc }
