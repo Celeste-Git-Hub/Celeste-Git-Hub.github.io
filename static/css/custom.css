@@ -337,8 +337,19 @@ html.slideout-open #mobile-menu.slideout-menu {
   }
 }
 
+/* ---------- 桌面端顶部导航条：做成圆角卡片，和下面内容拉开距离 ---------- */
+@media screen and (min-width: 801px) {
+  #header.header {
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    margin: 18px 0 14px;
+    padding: 16px 24px;
+  }
+}
+
 /* ---------- 列表页 / 标签页的页头 ---------- */
 .page-header {
+  margin-top: 1.4rem;
   margin-bottom: 1.6rem;
   padding-bottom: 0.9rem;
   border-bottom: 1px dashed rgba(231, 155, 181, 0.55);
