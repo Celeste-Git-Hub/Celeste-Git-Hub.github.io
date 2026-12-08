@@ -80,8 +80,9 @@ pygmentsOptions = "linenos=table"
   contentCopyright = ''
 
   # 二次元皮肤：自定义 CSS / JS（放在 static/css、static/js 下）
-  customCSS = ["custom.css"]
-  customJS = ["sakura.js", "ui.js"]
+  # 改了这两个文件后，把 ?v=N 的 N 加一，强制浏览器重新下载（GitHub Pages 的资源缓存是 10 分钟）
+  customCSS = ["custom.css?v=3"]
+  customJS = ["sakura.js", "ui.js?v=2"]
 
   [params.busuanzi]
     enable = false

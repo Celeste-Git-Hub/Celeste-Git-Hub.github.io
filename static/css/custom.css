@@ -59,10 +59,9 @@ a:hover {
   color: var(--sakura-deep);
 }
 
-/* 顶部导航条 */
-header,
+/* 顶部导航条（只给导航条本身铺底，别给里面的菜单再叠一层，否则右边缘会出现一条硬边） */
 #header,
-.menu {
+#mobile-navbar {
   background: rgba(255, 250, 252, 0.9);
   backdrop-filter: blur(6px);
 }
