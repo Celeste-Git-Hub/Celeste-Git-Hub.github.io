@@ -43,6 +43,12 @@ pygmentsOptions = "linenos=table"
   url = "/solutions/"
 
 [[menu.main]]
+  name = "模板库"
+  weight = 35
+  identifier = "templates"
+  url = "/templates/"
+
+[[menu.main]]
   name = "标签"
   weight = 40
   identifier = "tags"

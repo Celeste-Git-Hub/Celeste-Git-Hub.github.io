@@ -96,6 +96,46 @@ content:
         type: text
         description: 直接写 Markdown；公式用 $...$ 或 $$...$$，纯文本模式不会转义反斜杠和下划线
 
+  - name: templates
+    label: 模板库
+    type: collection
+    path: content/templates
+    exclude: [_index.md]
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      fields: [title, date, tags]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: 标题
+        type: string
+        required: true
+      - name: date
+        label: 日期
+        type: date
+      - name: tags
+        label: 标签
+        type: string
+        list: true
+      - name: categories
+        label: 分类
+        type: string
+        list: true
+      - name: toc
+        label: 显示目录
+        type: boolean
+        default: true
+      - name: mathjax
+        label: 启用公式
+        type: boolean
+        default: true
+      - name: body
+        label: 正文（Markdown 源码）
+        type: text
+        description: 直接写 Markdown；公式用 $...$ 或 $$...$$，纯文本模式不会转义反斜杠和下划线
+
   - name: about
     label: 关于
     type: file

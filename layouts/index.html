@@ -7,6 +7,7 @@
 
   {{ $notes := where .Site.RegularPages "Section" "notes" }}
   {{ $sols := where .Site.RegularPages "Section" "solutions" }}
+  {{ $tpls := where .Site.RegularPages "Section" "templates" }}
 
   <section class="home-block">
     <header class="home-block-header">
@@ -31,4 +32,16 @@
       <p class="home-empty">还没写，等第一篇。</p>
     {{ end }}
   </section>
+
+  {{ if $tpls }}
+  <section class="home-block">
+    <header class="home-block-header">
+      <h2>模板库</h2>
+      <a class="home-block-more" href="{{ "/templates/" | relURL }}">全部 {{ len $tpls }} 个 →</a>
+    </header>
+    {{ range first 4 $tpls.ByDate.Reverse }}
+      {{ .Render "summary" }}
+    {{ end }}
+  </section>
+  {{ end }}
 {{- end }}
