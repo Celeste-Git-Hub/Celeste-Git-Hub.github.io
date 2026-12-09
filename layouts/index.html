@@ -36,7 +36,7 @@
   {{ if $tpls }}
   <section class="home-block">
     <header class="home-block-header">
-      <h2>模板库</h2>
+      <h2>最新模板</h2>
       <a class="home-block-more" href="{{ "/templates/" | relURL }}">全部 {{ len $tpls }} 个 →</a>
     </header>
     {{ range first 4 $tpls.ByDate.Reverse }}
