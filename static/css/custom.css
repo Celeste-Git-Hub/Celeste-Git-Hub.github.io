@@ -81,6 +81,14 @@ pre,
   box-shadow: 0 3px 12px rgba(60, 58, 74, 0.08);
 }
 
+/* 制表符按 4 个空格算，和正文里手打的缩进对齐（混用 Tab/空格时不会错位） */
+pre,
+code,
+.highlight {
+  -moz-tab-size: 4;
+  tab-size: 4;
+}
+
 code {
   border-radius: 4px;
   background: rgba(247, 200, 216, 0.25);

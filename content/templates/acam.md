@@ -45,7 +45,7 @@ void build() { // BFS求ne
 }
 
 void clear() { // 多测清空
-   	for (int v = 0; v <= idx; ++ idx) {
+    for (int v = 0; v <= idx; ++ idx) {
         memset(tr[v], 0, sizeof tr[v]);
         ne[v] = 0;
     }
