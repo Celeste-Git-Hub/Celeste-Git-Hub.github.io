@@ -23,6 +23,14 @@ pygmentsOptions = "linenos=table"
   priority = 0.5
   filename = "sitemap.xml"
 
+# 公式交给 KaTeX 在前端渲染；这里让 Goldmark 原样放行 $...$ / $$...$$，
+# 否则 `\\`（换行）、`\%`、`\_` 这类 LaTeX 会被 Markdown 吃掉（如变成 `\`）
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
+
 # ---------- 导航 ----------
 [[menu.main]]
   name = "主页"
