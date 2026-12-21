@@ -1,12 +1,15 @@
 ---
-title: "AC 自动机"
+title: AC 自动机
 date: 2026-12-09
-tags: ["AC自动机", "字符串"]
-categories: ["模板"]
+tags:
+  - AC自动机
+  - 字符串
+  - 模板
+categories:
+  - 模板库
 toc: false
 mathjax: false
 ---
-
 ```cpp
 const int N = 1e6 + 5;
 int tr[N][26], ne[N], idx;
